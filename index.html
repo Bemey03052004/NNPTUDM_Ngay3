@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Dashboard</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f8;
+        }
+        .dashboard-title {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        img.product-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        table {
+            background: white;
+        }
+        th {
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="dashboard-title text-center">📊 Product Dashboard</h2>
+
+    <!-- SEARCH & EXPORT & CREATE -->
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <button 
+                id="createBtn"
+                class="btn btn-primary"
+                title="Tạo sản phẩm mới"
+            >
+                ➕ Create Product
+            </button>
+            <button 
+                id="exportBtn"
+                class="btn btn-success ms-2"
+                title="Export dữ liệu hiện tại sang CSV"
+            >
+                📥 Export CSV
+            </button>
+        </div>
+        <div class="col-md-4 ms-auto">
+            <input 
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="🔍 Tìm kiếm theo title..."
+            >
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>ID</th>
+
+                    <th id="sortTitle">
+                        Title <span id="titleSortIcon">⇅</span>
+                    </th>
+
+                    <th id="sortPrice">
+                        Price ($) <span id="priceSortIcon">⇅</span>
+                    </th>
+
+                    <th>Category</th>
+                    <th>Image</th>
+                </tr>
+            </thead>
+            <tbody id="productTable"></tbody>
+        </table>
+    </div>
+<!-- CREATE PRODUCT MODAL -->
+<div class="modal fade" id="createModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Create New Product</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <div class="mb-2">
+                    <label class="form-label">Title</label>
+                    <input type="text" id="createTitle" class="form-control" placeholder="Product title">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Price ($)</label>
+                    <input type="number" id="createPrice" class="form-control" placeholder="0.00" min="0" step="0.01">
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Description</label>
+                    <textarea id="createDescription" class="form-control" rows="3" placeholder="Product description"></textarea>
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Category Name</label>
+                    <input type="text" id="createCategory" class="form-control" placeholder="e.g., Clothes, Electronics">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary" id="btnCreate">Create Product</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Product Detail</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="modalProductId">
+
+                <div class="row">
+                    <div class="col-md-4 text-center">
+                        <img id="modalImage" class="img-fluid rounded mb-3">
+                    </div>
+
+                    <div class="col-md-8">
+                        <div class="mb-2">
+                            <label class="form-label">Title</label>
+                            <input type="text" id="modalTitle" class="form-control">
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Price ($)</label>
+                            <input type="number" id="modalPrice" class="form-control">
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Description</label>
+                            <textarea id="modalDescription" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Category</label>
+                            <input type="text" id="modalCategory" class="form-control" disabled>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button class="btn btn-primary" id="btnUpdate">Edit / Update</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- PAGINATION -->
+    <nav class="mt-3">
+        <ul class="pagination justify-content-center" id="pagination"></ul>
+    </nav>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JS -->
+<script src="main.js"></script>
+</body>
+</html>
